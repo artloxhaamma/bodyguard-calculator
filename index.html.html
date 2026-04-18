@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Bodyguard Ultimate Calculator - Barafranca</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            background: radial-gradient(circle at 10% 20%, #0a0f1a, #02050c);
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            padding: 24px;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        .glass-container {
+            max-width: 1500px;
+            margin: 0 auto;
+            background: rgba(12, 20, 35, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 28px 30px;
+            border: 1px solid rgba(80, 180, 255, 0.35);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(130deg, #F0F9FF, #6BC5FF, #A97CFF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 0 0 6px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .subhead {
+            color: #b3d0ff;
+            border-left: 3px solid #3c93d0;
+            padding-left: 18px;
+            margin-bottom: 32px;
+            font-weight: 400;
+            font-size: 0.9rem;
+        }
+
+        /* Stats Table */
+        .stats-table {
+            background: rgba(8, 14, 26, 0.8);
+            border-radius: 28px;
+            padding: 20px;
+            margin-bottom: 32px;
+            overflow-x: auto;
+            border: 1px solid #2a3b60;
+        }
+
+        .stats-table table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+
+        .stats-table th {
+            background: #1a2442;
+            color: #c6e2ff;
+            padding: 12px 8px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .stats-table td {
+            padding: 10px 6px;
+            text-align: center;
+            border-bottom: 1px solid #2a3b60;
+            color: #bdd4ff;
+        }
+
+        .stats-table tr:hover {
+            background: #1a244266;
+        }
+
+        .specialty {
+            font-size: 0.7rem;
+            color: #ffdf9a;
+            max-width: 180px;
+        }
+
+        .restriction {
+            color: #ff9f8f;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .progress-bar-container {
+            width: 100px;
+            height: 6px;
+            background: #2f3b60;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 4px auto;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #5bc0ff, #3c93d0);
+            width: 0%;
+            border-radius: 10px;
+        }
+
+        /* 2 columns layout */
+        .builder-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            margin-bottom: 35px;
+        }
+
+        .col {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(8, 14, 26, 0.6);
+            border-radius: 36px;
+            padding: 20px;
+            backdrop-filter: blur(4px);
+            border: 1px solid #2a3b60;
+        }
+
+        .col h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #eef5ff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 2px dashed #2f5280;
+            padding-bottom: 8px;
+        }
+
+        .bg-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-height: 550px;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+
+        .bg-card {
+            background: #0e1428dd;
+            border-radius: 28px;
+            padding: 14px 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            transition: all 0.15s;
+            border: 1px solid #2f4270;
+        }
+
+        .bg-name {
+            font-weight: 800;
+            font-size: 1.3rem;
+            background: linear-gradient(120deg, #fff, #9acdff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            min-width: 85px;
+        }
+
+        .bg-stats {
+            font-size: 0.7rem;
+            color: #b6d0ff;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .btn-add {
+            background: linear-gradient(95deg, #2f6a9e, #1f4870);
+            border: none;
+            border-radius: 40px;
+            padding: 8px 18px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.1s;
+            font-size: 0.8rem;
+        }
+
+        .btn-add:active { transform: scale(0.96);}
+        .btn-add:disabled { opacity: 0.5; cursor: not-allowed;}
+
+        .squad-item {
+            background: #0b1122e6;
+            border-radius: 24px;
+            padding: 14px;
+            margin-bottom: 14px;
+            border-left: 4px solid #5bc0ff;
+        }
+
+        .squad-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: baseline;
+            margin-bottom: 12px;
+        }
+
+        .squad-name {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #ddf0ff;
+        }
+
+        .current-stats {
+            font-family: monospace;
+            font-weight: bold;
+            background: #00000066;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            color: #c3e2ff;
+        }
+
+        .train-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 20px;
+            margin: 10px 0;
+        }
+
+        .slider-group {
+            flex: 1;
+            min-width: 140px;
+        }
+
+        .slider-group label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            color: #b9d6ff;
+        }
+
+        input[type=range] {
+            width: 100%;
+            height: 5px;
+            -webkit-appearance: none;
+            background: #2f4170;
+            border-radius: 10px;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background: #7bcfff;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 6px #00a6ff;
+        }
+
+        .preset-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .preset-btn {
+            background: #202b48;
+            border: none;
+            border-radius: 30px;
+            padding: 5px 12px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: #c6e2ff;
+            cursor: pointer;
+        }
+
+        .remove-squad {
+            background: #5f2a36;
+            border: none;
+            border-radius: 30px;
+            padding: 6px 14px;
+            color: #ffc9d1;
+            cursor: pointer;
+            font-size: 0.7rem;
+        }
+
+        .totals-bar {
+            background: #050a16cc;
+            border-radius: 48px;
+            padding: 20px 28px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .total-digits {
+            font-size: 2rem;
+            font-weight: 800;
+            font-family: monospace;
+            color: #b7f0ff;
+            letter-spacing: 2px;
+        }
+
+        .perfect-chip {
+            background: #1e452b;
+            padding: 10px 22px;
+            border-radius: 50px;
+            color: #bcffc2;
+            font-weight: bold;
+        }
+
+        button {
+            transition: all 0.08s linear;
+        }
+        button:active {
+            transform: scale(0.96);
+        }
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #141e36;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3c7cb0;
+            border-radius: 10px;
+        }
+        @media (max-width: 760px) {
+            .glass-container { padding: 16px; }
+            .total-digits { font-size: 1.4rem; }
+            .stats-table th, .stats-table td { font-size: 0.65rem; padding: 6px 3px; }
+        }
+    </style>
+</head>
+<body>
+<div class="glass-container">
+    <h1>🧬 BODYGUARD ULTIMATE CALCULATOR</h1>
+    <div class="subhead">⚡ Tabela e plotë · Special Ability · Grafikë vizualë · Optimizim inteligjent</div>
+
+    <!-- ============ STATS TABLE WITH SPECIALTY & VISUAL BARS ============ -->
+    <div class="stats-table">
+        <table>
+            <thead>
+                <tr><th>Bodyguard</th><th>Start</th><th>Gain</th><th>Max (10/0)</th><th>Special Ability</th><th>DEF/ATK Visual</th></tr>
+            </thead>
+            <tbody id="statsTableBody"></tbody>
+        </table>
+    </div>
+
+    <div class="builder-grid">
+        <div class="col">
+            <h3>📋 TË GJITHË BODYGUARD</h3>
+            <div id="availableList" class="bg-list"></div>
+            <div style="margin-top: 12px; font-size:12px; color:#6d8bc5;">⬅️ Shto deri në 5 bodyguard në skuadër</div>
+        </div>
+
+        <div class="col">
+            <h3>⭐ SKUADRA JOTE</h3>
+            <div id="squadList" class="bg-list"></div>
+            <div style="margin-top: 12px; display: flex; justify-content: space-between; gap:10px; flex-wrap:wrap;">
+                <button id="clearSquadBtn" style="background:#412f3c; border:none; padding:6px 18px; border-radius:40px; color:#ffc0d0;">🗑️ PASTRO SKUADRËN</button>
+                <button id="optimizeDefBtn" style="background:#1f5a4a; border:none; padding:6px 18px; border-radius:40px; color:white;">🛡️ MAX DEF</button>
+                <button id="optimizeAtkBtn" style="background:#7a4a2c; border:none; padding:6px 18px; border-radius:40px; color:white;">⚔️ MAX ATK</button>
+                <button id="optimizeBalanceBtn" style="background:#2f6396; border:none; padding:6px 18px; border-radius:40px; color:white;">⚖️ BALANCED</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="totals-bar">
+        <div>
+            <div style="font-size:0.8rem;">📊 FUQIA TOTALE E SKUADRËS</div>
+            <div class="total-digits">🛡️ DEF: <span id="totalDef">0</span> &nbsp;&nbsp;| ⚔️ ATK: <span id="totalAtk">0</span></div>
+        </div>
+        <div id="perfectMatchMsg" class="perfect-chip">✨ Kombinimi ideal do të shfaqet këtu ✨</div>
+        <div><button id="optimizeBtn" style="background:#2f7b5c; border:none; padding:10px 26px; border-radius:50px; color:white; font-weight:bold;">✨ OPTIMIZO (BALANCED) ✨</button></div>
+    </div>
+    <div style="font-size:0.7rem; text-align:center; margin-top: 20px; color:#6f8ab0;">🎯 Butonat vendosin trajnimin automatikisht për bodyguard-at në skuadër.</div>
+</div>
+
+<script>
+    // ==================== BODYGUARD DATABASE ====================
+    const BG_LIBRARY = {
+        Ike:  { baseDef:25, baseAtk:10, gainDef:7, gainAtk:6, maxDef:95, maxAtk:70, specialty: "💰 Reduces training costs", restriction: "" },
+        Joe:  { baseDef:5,  baseAtk:5,  gainDef:7, gainAtk:7, maxDef:75, maxAtk:75, specialty: "👮 Prevents jail time", restriction: "" },
+        Lee:  { baseDef:50, baseAtk:0,  gainDef:10,gainAtk:1, maxDef:150,maxAtk:10, specialty: "🛡️ Pure defense", restriction: "🚫 No gun" },
+        Lex:  { baseDef:10, baseAtk:0,  gainDef:2, gainAtk:5, maxDef:30, maxAtk:50, specialty: "💼 Extra crime money", restriction: "" },
+        Ray:  { baseDef:10, baseAtk:0,  gainDef:5, gainAtk:2, maxDef:60, maxAtk:20, specialty: "🔓 Improves busting", restriction: "" },
+        Vic:  { baseDef:0,  baseAtk:20, gainDef:3, gainAtk:8, maxDef:30, maxAtk:100, specialty: "⚔️ Pure attack", restriction: "🚫 No vest" }
+    };
+    
+    let squad = [];
+
+    function computeStats(bgName, defTrain, atkTrain) {
+        const bg = BG_LIBRARY[bgName];
+        const finalDef = bg.baseDef + (defTrain * bg.gainDef);
+        const finalAtk = bg.baseAtk + (atkTrain * bg.gainAtk);
+        return { def: finalDef, atk: finalAtk };
+    }
+
+    function enforceTrainingLimit(member) {
+        let total = member.defTrain + member.atkTrain;
+        if (total > 10) {
+            if (member.defTrain > member.atkTrain) member.defTrain = 10 - member.atkTrain;
+            else member.atkTrain = 10 - member.defTrain;
+        }
+        if (member.defTrain < 0) member.defTrain = 0;
+        if (member.atkTrain < 0) member.atkTrain = 0;
+    }
+
+    function setTraining(index, defVal, atkVal) {
+        if (index < 0 || index >= squad.length) return;
+        squad[index].defTrain = Math.min(10, Math.max(0, defVal));
+        squad[index].atkTrain = Math.min(10, Math.max(0, atkVal));
+        enforceTrainingLimit(squad[index]);
+        render();
+    }
+
+    // Render stats table with visual progress bars
+    function renderStatsTable() {
+        const tbody = document.getElementById('statsTableBody');
+        tbody.innerHTML = '';
+        for (const [name, data] of Object.entries(BG_LIBRARY)) {
+            const defPercent = (data.maxDef / 150) * 100;
+            const atkPercent = (data.maxAtk / 100) * 100;
+            const row = tbody.insertRow();
+            row.innerHTML = `
+                <td><strong>${name}</strong></td>
+                <td>${data.baseDef}/${data.baseAtk}</td>
+                <td>+${data.gainDef}/+${data.gainAtk}</td>
+                <td>${data.maxDef}/${data.maxAtk}</td>
+                <td class="specialty">${data.specialty}<br><span class="restriction">${data.restriction}</span></td>
+                <td>
+                    <div>DEF</div>
+                    <div class="progress-bar-container"><div class="progress-bar" style="width: ${defPercent}%; background: #5bc0ff;"></div></div>
+                    <div>ATK</div>
+                    <div class="progress-bar-container"><div class="progress-bar" style="width: ${atkPercent}%; background: #ffaa66;"></div></div>
+                </td>
+            `;
+        }
+    }
+
+    function renderAvailable() {
+        const container = document.getElementById('availableList');
+        if (!container) return;
+        const squadNames = squad.map(m => m.name);
+        const isFull = squad.length >= 5;
+        container.innerHTML = '';
+        for (const [name, data] of Object.entries(BG_LIBRARY)) {
+            const alreadyIn = squadNames.includes(name);
+            const disabled = alreadyIn || isFull;
+            const card = document.createElement('div');
+            card.className = 'bg-card';
+            card.innerHTML = `
+                <div>
+                    <div class="bg-name">${name}</div>
+                    <div class="bg-stats">
+                        🎯 ${data.baseDef}/${data.baseAtk} &nbsp;| 📈 +${data.gainDef}/+${data.gainAtk}
+                        <span class="specialty" style="font-size:0.65rem;">${data.specialty.substring(0, 30)}</span>
+                    </div>
+                </div>
+                <button class="btn-add" data-name="${name}" ${disabled ? 'disabled' : ''}>➕ Shto</button>
+            `;
+            const btn = card.querySelector('.btn-add');
+            if (!disabled) {
+                btn.addEventListener('click', () => {
+                    if (squad.length >= 5) return alert("Skuadra mund të ketë maksimumi 5 bodyguard.");
+                    if (squad.some(m => m.name === name)) return;
+                    squad.push({ name: name, defTrain: 0, atkTrain: 0 });
+                    render();
+                });
+            }
+            container.appendChild(card);
+        }
+    }
+
+    function renderSquad() {
+        const container = document.getElementById('squadList');
+        if (!container) return;
+        if (squad.length === 0) {
+            container.innerHTML = `<div style="color:#88aadd; text-align:center; padding:30px;">✨ Skuadra bosh. Shto bodyguard nga lista e majtë.</div>`;
+            return;
+        }
+        container.innerHTML = '';
+        squad.forEach((member, idx) => {
+            const stats = computeStats(member.name, member.defTrain, member.atkTrain);
+            const totalUsed = member.defTrain + member.atkTrain;
+            const bgData = BG_LIBRARY[member.name];
+            const div = document.createElement('div');
+            div.className = 'squad-item';
+            div.innerHTML = `
+                <div class="squad-header">
+                    <span class="squad-name">${member.name}</span>
+                    <span class="current-stats">⚡ ${stats.def} def / ${stats.atk} atk</span>
+                </div>
+                <div class="train-controls">
+                    <div class="slider-group">
+                        <label>🛡️ DEF (${member.defTrain}) +${bgData.gainDef}/lvl</label>
+                        <input type="range" class="def-slider" data-idx="${idx}" min="0" max="10" value="${member.defTrain}" step="1">
+                    </div>
+                    <div class="slider-group">
+                        <label>⚔️ ATK (${member.atkTrain}) +${bgData.gainAtk}/lvl</label>
+                        <input type="range" class="atk-slider" data-idx="${idx}" min="0" max="10" value="${member.atkTrain}" step="1">
+                    </div>
+                    <div class="preset-group">
+                        <button class="preset-btn" data-idx="${idx}" data-preset="fullDef">🛡️ Full DEF</button>
+                        <button class="preset-btn" data-idx="${idx}" data-preset="fullAtk">⚔️ Full ATK</button>
+                        <button class="preset-btn" data-idx="${idx}" data-preset="balance">⚖️ 5/5</button>
+                        <button class="remove-squad" data-idx="${idx}">✖️ Largo</button>
+                    </div>
+                </div>
+                <div style="font-size:11px;">📌 Trajnime: ${totalUsed}/10</div>
+            `;
+            container.appendChild(div);
+        });
+        document.querySelectorAll('.def-slider').forEach(sl => {
+            const idx = parseInt(sl.getAttribute('data-idx'));
+            sl.addEventListener('input', (e) => {
+                squad[idx].defTrain = parseInt(e.target.value);
+                enforceTrainingLimit(squad[idx]);
+                render();
+            });
+        });
+        document.querySelectorAll('.atk-slider').forEach(sl => {
+            const idx = parseInt(sl.getAttribute('data-idx'));
+            sl.addEventListener('input', (e) => {
+                squad[idx].atkTrain = parseInt(e.target.value);
+                enforceTrainingLimit(squad[idx]);
+                render();
+            });
+        });
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+            const idx = parseInt(btn.getAttribute('data-idx'));
+            const type = btn.getAttribute('data-preset');
+            btn.addEventListener('click', () => {
+                if (type === 'fullDef') setTraining(idx, 10, 0);
+                else if (type === 'fullAtk') setTraining(idx, 0, 10);
+                else if (type === 'balance') setTraining(idx, 5, 5);
+            });
+        });
+        document.querySelectorAll('.remove-squad').forEach(btn => {
+            const idx = parseInt(btn.getAttribute('data-idx'));
+            btn.addEventListener('click', () => {
+                squad.splice(idx, 1);
+                render();
+            });
+        });
+    }
+
+    function updateTotals() {
+        let totalDef = 0, totalAtk = 0;
+        squad.forEach(m => {
+            const s = computeStats(m.name, m.defTrain, m.atkTrain);
+            totalDef += s.def;
+            totalAtk += s.atk;
+        });
+        document.getElementById('totalDef').innerText = totalDef;
+        document.getElementById('totalAtk').innerText = totalAtk;
+    }
+
+    function suggestPerfect() {
+        const msgDiv = document.getElementById('perfectMatchMsg');
+        if (squad.length === 0) {
+            msgDiv.innerHTML = '✨ Shto bodyguard për të parë potencialin ✨';
+            return;
+        }
+        let maxBalancedPotential = 0;
+        squad.forEach(m => {
+            const bg = BG_LIBRARY[m.name];
+            const fullDefTotal = (bg.baseDef + 10*bg.gainDef) + bg.baseAtk;
+            const fullAtkTotal = bg.baseDef + (bg.baseAtk + 10*bg.gainAtk);
+            const halfTotal = (bg.baseDef + 5*bg.gainDef) + (bg.baseAtk + 5*bg.gainAtk);
+            maxBalancedPotential += Math.max(fullDefTotal, fullAtkTotal, halfTotal);
+        });
+        const currentDef = parseInt(document.getElementById('totalDef').innerText);
+        const currentAtk = parseInt(document.getElementById('totalAtk').innerText);
+        msgDiv.innerHTML = `🎯 MAX TOTAL: ${maxBalancedPotential} | TANI: ${currentDef+currentAtk} (DEF ${currentDef} / ATK ${currentAtk})`;
+    }
+
+    function optimizeForDef() { squad.forEach((_, i) => setTraining(i, 10, 0)); render(); }
+    function optimizeForAtk() { squad.forEach((_, i) => setTraining(i, 0, 10)); render(); }
+    function optimizeForBalanced() {
+        squad.forEach((_, i) => {
+            const bg = BG_LIBRARY[squad[i].name];
+            const fullDefTotal = (bg.baseDef + 10*bg.gainDef) + bg.baseAtk;
+            const fullAtkTotal = bg.baseDef + (bg.baseAtk + 10*bg.gainAtk);
+            const halfTotal = (bg.baseDef + 5*bg.gainDef) + (bg.baseAtk + 5*bg.gainAtk);
+            if (fullDefTotal >= fullAtkTotal && fullDefTotal >= halfTotal) setTraining(i, 10, 0);
+            else if (fullAtkTotal >= fullDefTotal && fullAtkTotal >= halfTotal) setTraining(i, 0, 10);
+            else setTraining(i, 5, 5);
+        });
+        render();
+    }
+
+    function render() {
+        renderStatsTable();
+        renderAvailable();
+        renderSquad();
+        updateTotals();
+        suggestPerfect();
+    }
+
+    document.getElementById('clearSquadBtn').addEventListener('click', () => { squad = []; render(); });
+    document.getElementById('optimizeDefBtn').addEventListener('click', optimizeForDef);
+    document.getElementById('optimizeAtkBtn').addEventListener('click', optimizeForAtk);
+    document.getElementById('optimizeBalanceBtn').addEventListener('click', optimizeForBalanced);
+    document.getElementById('optimizeBtn').addEventListener('click', optimizeForBalanced);
+
+    render();
+</script>
+</body>
+</html>
